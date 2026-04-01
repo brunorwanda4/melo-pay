@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* ─── Base surfaces ─── */
+  --background: oklch(97% 0.017 236.620);   /* base-100 */
+  --foreground: #03045E;                     /* base-content */
+
+  --card: #CAF0F8;                           /* base-200 */
+  --card-foreground: #03045E;
+
+  --popover: #CAF0F8;                        /* base-200 */
+  --popover-foreground: #03045E;
+
+  /* ─── Brand colors ─── */
+  --primary: #023E8A;                        /* color-primary */
+  --primary-foreground: oklch(100% 0 0);     /* color-primary-content */
+
+  --secondary: #0096C7;                      /* color-secondary */
+  --secondary-foreground: #CAF0F8;           /* color-secondary-content */
+
+  --accent: #0077B6;                         /* color-accent */
+  --accent-foreground: #CAF0F8;              /* color-accent-content */
+
+  /* ─── Muted ─── */
+  --muted: #ADE8F4;                          /* base-300 */
+  --muted-foreground: #03045E;               /* neutral */
+
+  /* ─── Semantic ─── */
+  --destructive: oklch(70% 0.191 22.216);    /* color-error */
+  --destructive-foreground: oklch(25% 0.092 26.042);
+
+  /* ─── Borders & Inputs ─── */
+  --border: #ADE8F4;                         /* base-300 */
+  --input: #ADE8F4;                          /* base-300 */
+  --ring: #023E8A;                           /* primary */
+
+  /* ─── Charts ─── */
+  --chart-1: #48CAE4;                        /* info */
+  --chart-2: #0096C7;                        /* secondary */
+  --chart-3: #0077B6;                        /* accent */
+  --chart-4: #023E8A;                        /* primary */
+  --chart-5: #03045E;                        /* neutral */
+
+  /* ─── Radius ─── */
+  --radius: 1rem;
+
+  /* ─── Sidebar ─── */
+  --sidebar: #CAF0F8;                        /* base-200 */
+  --sidebar-foreground: #03045E;
+  --sidebar-primary: #023E8A;                /* primary */
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: #ADE8F4;                 /* base-300 */
+  --sidebar-accent-foreground: #03045E;
+  --sidebar-border: #ADE8F4;
+  --sidebar-ring: #023E8A;
+}
+
+.dark {
+  /* ─── Base surfaces ─── */
+  --background: #03045E;                     /* neutral as dark bg */
+  --foreground: oklch(100% 0 0);             /* neutral-content */
+
+  --card: #023E8A;                           /* primary as dark card surface */
+  --card-foreground: oklch(100% 0 0);
+
+  --popover: #023E8A;
+  --popover-foreground: oklch(100% 0 0);
+
+  /* ─── Brand colors ─── */
+  --primary: #48CAE4;                        /* info — brighter on dark */
+  --primary-foreground: #03045E;
+
+  --secondary: #0096C7;
+  --secondary-foreground: #CAF0F8;
+
+  --accent: #0077B6;
+  --accent-foreground: #CAF0F8;
+
+  /* ─── Muted ─── */
+  --muted: #0077B6;                          /* accent as muted dark surface */
+  --muted-foreground: #ADE8F4;
+
+  /* ─── Semantic ─── */
+  --destructive: oklch(70% 0.191 22.216);
+  --destructive-foreground: oklch(25% 0.092 26.042);
+
+  /* ─── Borders & Inputs ─── */
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: #48CAE4;
+
+  /* ─── Charts ─── */
+  --chart-1: #48CAE4;
+  --chart-2: #0096C7;
+  --chart-3: #0077B6;
+  --chart-4: #023E8A;
+  --chart-5: #03045E;
+
+  /* ─── Radius ─── */
+  --radius: 1rem;
+
+  /* ─── Sidebar ─── */
+  --sidebar: #023E8A;
+  --sidebar-foreground: oklch(100% 0 0);
+  --sidebar-primary: #48CAE4;
+  --sidebar-primary-foreground: #03045E;
+  --sidebar-accent: #0077B6;
+  --sidebar-accent-foreground: oklch(100% 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: #48CAE4;
+}
+
+@theme {
+   --font-inter: var(--font-inter), sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-inter;
+  }
+}
